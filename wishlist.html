@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+<div class="logo">FashionFiesta</div>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="product.html">Products</a>
+<a href="offers.html">Offers</a>
+<a href="community.html">Community</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+<a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a>
+<a href="wishlist.html">Wishlist ❤️ (<span id="wishlist-count">0</span>)</a>
+</div>
+</div>
+</header>
+
+<h2 style="text-align:center;margin-top:20px;">My Wishlist ❤️</h2>
+
+<div style="text-align:center;margin-bottom:20px;">
+<button onclick="clearWishlist()">Clear Wishlist</button>
+</div>
+
+<div id="wishlist-items" class="product-grid"></div>
+
+<script>
+
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+document.getElementById("wishlist-count").innerText = wishlist.length;
+
+let container = document.getElementById("wishlist-items");
+
+function displayWishlist(){
+
+container.innerHTML = "";
+
+if(wishlist.length === 0){
+container.innerHTML = "<h3 style='text-align:center;'>Your Wishlist is Empty ❤️</h3>";
+return;
+}
+
+wishlist.forEach((item,index)=>{
+
+let div = document.createElement("div");
+
+div.classList.add("product-card");
+
+div.innerHTML = `
+<h3>${item.name}</h3>
+<p>${item.price}</p>
+<button onclick="removeItem(${index})">Remove ❌</button>
+<button onclick="moveToCart(${index})">Move to Cart 🛒</button>
+`;
+
+container.appendChild(div);
+
+});
+
+}
+
+function removeItem(index){
+
+wishlist.splice(index,1);
+
+localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+document.getElementById("wishlist-count").innerText = wishlist.length;
+
+displayWishlist();
+
+}
+
+function moveToCart(index){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push(wishlist[index]);
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+wishlist.splice(index,1);
+
+localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+document.getElementById("wishlist-count").innerText = wishlist.length;
+
+displayWishlist();
+
+}
+
+function clearWishlist(){
+
+localStorage.removeItem("wishlist");
+
+wishlist=[];
+
+document.getElementById("wishlist-count").innerText = 0;
+
+displayWishlist();
+
+}
+
+displayWishlist();
+
+</script>
+
+</body>
+</html>

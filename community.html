@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FashionFiesta Community</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #fff0f5);
+    }
+
+    .navbar {
+      background-color: #d63384;
+      color: white;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .community-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .community-header {
+      text-align: center;
+      color: #c2185b;
+      font-size: 2.7rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    .community-description {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .community-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #333;
+    }
+
+    .carousel {
+      margin-top: 3rem;
+      background: #fff;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 0 10px rgba(214, 51, 132, 0.2);
+    }
+
+    .carousel h3 {
+      color: #c2185b;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    .carousel-images {
+      display: flex;
+      overflow-x: auto;
+      gap: 1rem;
+    }
+
+    .c.carousel-images img {
+  height: 220px;
+  width: 150px; 
+  object-fit: cover; 
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+    .community-feed {
+      margin-top: 3rem;
+    }
+
+    .comment-box {
+      background-color: #fff;
+      padding: 1rem;
+      border-radius: 15px;
+      margin-top: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .comment-box textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 1rem;
+    }
+
+    .comment-box button {
+      background-color: #d63384;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .avatars {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+
+    .avatars img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #d63384;
+      box-shadow: 0 0 5px rgba(214, 51, 132, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">FashionFiesta</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="product.html">Products</a>
+      <a href="offers.html">Offers</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </div>
+  </header>
+
+  <main class="community-container">
+    <h2 class="community-header">🎀 Welcome to Our Stylish Community!</h2>
+    <p class="community-description">Be a part of the trendiest family on the internet. Connect, create, comment, and shine!</p>
+
+    <div class="avatars">
+      <img src="https://i.pravatar.cc/60?img=1" alt="User 1" />
+      <img src="https://i.pravatar.cc/60?img=2" alt="User 2" />
+      <img src="https://i.pravatar.cc/60?img=3" alt="User 3" />
+      <img src="https://i.pravatar.cc/60?img=4" alt="User 4" />
+    </div>
+
+    <div class="community-section">
+      <div class="card">
+        <h3>📸 Style Challenges</h3>
+        <p>Upload your OOTD (Outfit Of The Day) and earn fashion points every week!</p>
+      </div>
+      <div class="card">
+        <h3>💅 Influencer Picks</h3>
+        <p>Follow looks shared by top fashion icons and get inspired.</p>
+      </div>
+      <div class="card">
+        <h3>🏆 Vote & Earn</h3>
+        <p>Vote for outfits and get loyalty rewards, badges, and coupons.</p>
+      </div>
+      <div class="card">
+        <h3>🧵 Talk Threads</h3>
+        <p>Discuss fashion struggles, glow-up ideas & seasonal tips with others!</p>
+      </div>
+    </div>
+
+    <div class="carousel">
+      <h3>🔥 Trending Outfits</h3>
+      <div class="carousel-images">
+        <img src="https://m.media-amazon.com/images/I/51bK61BLinL._AC_UL320_.jpg" alt="Trending 1" />
+        <img src="https://m.media-amazon.com/images/I/61Co8VTo0VL._AC_UL320_.jpg" alt="Trending 2" />
+        <img src="https://m.media-amazon.com/images/I/71SsJ1Z+a7L._AC_UL320_.jpg" alt="Trending 3" />
+        <img src="https://m.media-amazon.com/images/I/51Tj-Hl-3OL._AC_UL320_.jpg" alt="Trending 4" />
+        <img src="https://m.media-amazon.com/images/I/71E5GSrmRAL._AC_UL320_.jpg"/>
+        <img src="https://tse1.mm.bing.net/th?id=OIP.qprNBqvJxEABecbKndRbIAHaFf&pid=Api&P=0&h=180"/>
+        <img src="https://m.media-amazon.com/images/I/71SOeSh95xL._AC_UL320_.jpg"/>
+        <img src="https://m.media-amazon.com/images/I/71RyKT6pkDL._AC_UL320_.jpg"/>
+
+      </div>
+    </div>
+
+    <section class="community-feed">
+      <h3 style="color:#c2185b;">📝 Share Your Fashion Thoughts</h3>
+      <div class="comment-box">
+        <textarea rows="3" placeholder="Drop your thoughts, styles or compliments here... ✨"></textarea>
+        <br />
+        <button>Post Comment</button>
+      </div>
+    </section>
+  </main>
+  
+  
+
+</body>
+</html>

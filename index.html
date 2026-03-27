@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FashionFiesta - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+
+<div class="logo">FashionFiesta</div>
+
+<ul class="nav-links">
+<li><a class="active" href="#">Home</a></li>
+<li><a href="product.html">Products</a></li>
+<li><a href="offers.html">Offers</a></li>
+<li><a href="community.html">Community</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li><a href="login.html">Login</a></li>
+<li><a href="wishlist.html">Wishlist ❤️ (<span id="wishlist-count">0</span>)</a></li>
+<li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+
+<span id="menuBtn">⋮</span>
+
+<div id="adminDropdown" class="admin-dropdown">
+<a href="#" onclick="adminLogin()">Admin Panel</a>
+<a href="#salesReport">Reports</a>
+</div>
+
+</li>
+</ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<video autoplay muted loop class="bg-video">
+<source src="fashion.mp4" type="video/mp4">
+</video>
+
+<div class="hero-text">
+<h1>Welcome to FashionFiesta</h1>
+<p>Discover your style. Be bold. Be you.</p>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-section">
+
+<div class="about-content">
+<h2>About FashionFiesta</h2>
+
+<p>
+FashionFiesta is your one-stop fashion destination for the latest trends and styles.
+</p>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<h2>Admin Dashboard</h2>
+
+<div class="dash-box">
+Total Products
+<h3 id="dashProducts">0</h3>
+</div>
+
+<div class="dash-box">
+Cart Items
+<h3 id="dashCart">0</h3>
+</div>
+
+<div class="dash-box">
+Wishlist
+<h3 id="dashWishlist">0</h3>
+</div>
+
+<div class="dash-box">
+Website Visits
+<h3 id="visitCount">0</h3>
+</div>
+
+</div>
+
+<!-- ADMIN PANEL -->
+
+<section id="adminPanel" class="admin-panel">
+
+<h2>Admin Panel</h2>
+
+<table class="admin-table">
+
+<tr>
+<th>Feature</th>
+<th>Status</th>
+<th>Value</th>
+</tr>
+
+<tr>
+<td>Total Products</td>
+<td>Active</td>
+<td id="adminProducts"></td>
+</tr>
+
+<tr>
+<td>Cart Items</td>
+<td>Active</td>
+<td id="adminCart"></td>
+</tr>
+
+<tr>
+<td>Wishlist Items</td>
+<td>Active</td>
+<td id="adminWishlist"></td>
+</tr>
+
+</table>
+
+</section>
+
+<!-- SALES REPORT -->
+
+
+<section id="salesReport" class="sales-report">
+
+<h2>Sales Report</h2>
+
+<canvas id="salesChart" width="400" height="200"></canvas>
+
+</section>
+
+<!-- CHATBOT -->
+
+<div id="chatbot-btn">💬</div>
+
+<div id="chatbot-box">
+
+<div id="chatbot-header">
+FashionFiesta Assistant
+<span id="close-chat">✖</span>
+</div>
+
+<div id="chatbot-messages">
+<div class="bot-msg">
+Hi 👋 Welcome to FashionFiesta! How can I help you?
+</div>
+</div>
+
+<input type="text" id="chatbot-input" placeholder="Type your message...">
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+function updateDashboard(){
+
+let products = localStorage.getItem("productCount") || 0;
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+document.getElementById("dashProducts").innerText = products;
+document.getElementById("dashCart").innerText = cart.length;
+document.getElementById("dashWishlist").innerText = wishlist.length;
+
+document.getElementById("adminProducts").innerText = products;
+document.getElementById("adminCart").innerText = cart.length;
+document.getElementById("adminWishlist").innerText = wishlist.length;
+
+createChart(products, cart.length, wishlist.length);
+
+}
+
+
+
+function createChart(p,c,w){
+
+let ctx = document.getElementById("salesChart");
+
+new Chart(ctx,{
+type:"bar",
+data:{
+labels:["Products","Cart","Wishlist"],
+datasets:[{
+label:"Store Activity",
+data:[p,c,w],
+backgroundColor:["#e91e63","#3f51b5","#ff9800"]
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+});
+
+}
+
+updateDashboard();
+let input = document.getElementById("chatbot-input");
+
+input.addEventListener("keypress", function(e){
+if(e.key === "Enter"){
+sendMessage();
+}
+});
+
+function sendMessage(){
+
+let msg = input.value.toLowerCase().trim();
+let chat = document.getElementById("chatbot-messages");
+
+if(msg==="") return;
+
+// USER MESSAGE
+chat.innerHTML += `<div class="user-msg">${msg}</div>`;
+
+let reply = "";
+
+// 🔥 SMART RESPONSES (LIKE BEFORE)
+if(msg.includes("hi") || msg.includes("hello")){
+reply = "Hi 👋 Welcome! Ask me about fashion.";
+}
+
+else if(msg.includes("what to wear")){
+reply = "You can try trending outfits like jeans, tops or dresses 😍";
+}
+
+
+
+else if(msg.includes("kids")){
+reply = "For kids: comfortable and colorful outfits 👶";
+}
+
+else if(msg.includes("beauty")){
+reply = "We have makeup, skincare and beauty products 💄";
+}
+
+else if(msg.includes("price")){
+reply = "We have products in all price ranges. Check Products page 😊";
+}
+
+else if(msg.includes("cart")){
+reply = "Click on 🛒 Cart in top menu to view your items.";
+}
+
+else if(msg.includes("wishlist")){
+reply = "Click ❤️ Wishlist to see saved items.";
+}
+
+else{
+reply = "I can help with fashion 👗 Try: men, women, kids, beauty";
+}
+
+// BOT MESSAGE
+setTimeout(()=>{
+chat.innerHTML += `<div class="bot-msg">${reply}</div>`;
+chat.scrollTop = chat.scrollHeight;
+},500);
+
+input.value="";
+}
+document.getElementById("chatbot-btn").onclick = function(){
+let box = document.getElementById("chatbot-box");
+box.style.display = (box.style.display === "block") ? "none" : "block";
+};
+
+document.getElementById("close-chat").onclick = function(){
+document.getElementById("chatbot-box").style.display = "none";
+};
+
+
+function adminLogin(){
+
+let pass = prompt("Enter Admin Password");
+
+if(pass === "admin123"){
+
+document.querySelector(".dashboard").style.display="flex";
+document.getElementById("adminPanel").style.display="block";
+document.getElementById("salesReport").style.display="block";
+
+// 🔥 important (for chart)
+updateDashboard();
+
+}else{
+alert("Wrong Password");
+}
+
+}
+
+
+// TOGGLE MENU
+document.getElementById("menuBtn").onclick = function(){
+let menu = document.getElementById("adminDropdown");
+
+if(menu.style.display === "block"){
+menu.style.display = "none";
+}else{
+menu.style.display = "block";
+}
+};
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

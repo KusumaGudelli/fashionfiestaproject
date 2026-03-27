@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>FashionFiesta - Explore Trends</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background-color: #ff4d88;
+            padding: 15px;
+            color: white;
+            text-align: center;
+        }
+        .main-container {
+            text-align: center;
+            padding: 50px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff4d88;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .hidden {
+            display: none;
+        }
+        h2 {
+            color: #cc0066;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>FashionFiesta - Explore Trends</h1>
+    </div>
+
+    <div class="main-container">
+        <!-- Signup Section -->
+        <div id="signup-section">
+            <h2>Sign Up</h2>
+            <input type="text" id="signup-name" placeholder="Full Name" required /><br />
+            <input type="email" id="signup-email" placeholder="Email" required /><br />
+            <input type="password" id="signup-password" placeholder="Password" required 
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}"
+                title="Password must be at least 6 characters and include uppercase, lowercase, and number." /><br />
+            <input type="checkbox" onclick="togglePassword()"> Show Password<br />
+            <button onclick="signup()">Sign Up</button>
+        </div>
+
+        <!-- Login Section -->
+        <div id="login-section" class="hidden">
+            <h2>Login</h2>
+            <input type="email" id="login-email" placeholder="Email" required /><br />
+            <input type="password" id="login-password" placeholder="Password" required /><br />
+            <input type="checkbox" onclick="togglePassword()"> Show Password<br />
+            <button onclick="login()">Login</button>
+        </div>
+
+        <!-- Welcome Section -->
+        <div id="welcome-section" class="hidden">
+            <h2>Welcome to FashionFiesta!</h2>
+            <p>You have successfully logged in. Explore the latest trends now.</p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pwdFields = document.querySelectorAll('input[type="password"]');
+            pwdFields.forEach(pwd => {
+                pwd.type = pwd.type === "password" ? "text" : "password";
+            });
+        }
+
+        function validatePassword(password) {
+            const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+            return regex.test(password);
+        }
+
+        function signup() {
+            const username = document.getElementById("signup-name").value;
+            const email = document.getElementById("signup-email").value;
+            const password = document.getElementById("signup-password").value;
+
+            if (!username || !email || !password) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            if (!validatePassword(password)) {
+                alert("Password must have at least 6 characters with one uppercase, one lowercase, and one number.");
+                return;
+            }
+
+            localStorage.setItem("user", JSON.stringify({ username, email, password }));
+            alert("Signup successful! Now login.");
+            document.getElementById("signup-section").classList.add("hidden");
+            document.getElementById("login-section").classList.remove("hidden");
+        }
+
+        function login() {
+            const email = document.getElementById("login-email").value;
+            const password = document.getElementById("login-password").value;
+
+            const storedUser = JSON.parse(localStorage.getItem("user"));
+
+            if (storedUser && storedUser.email === email && storedUser.password === password) {
+                alert("Login successful! Welcome " + storedUser.username);
+                document.getElementById("login-section").classList.add("hidden");
+                document.getElementById("welcome-section").classList.remove("hidden");
+            } else {
+                alert("Invalid email or password.");
+            }
+        }
+    </script>
+</body>
+</html>
